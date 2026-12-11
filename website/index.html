@@ -256,11 +256,17 @@
       overflow-x: auto;
       position: relative;
     }
-    .schema-block table {
+    mlf-code {
+      display: block;
+      white-space: pre-wrap;
       font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
       font-size: 0.8125rem;
       line-height: 1.7;
       color: var(--text);
+    }
+    mlf-code pre {
+      font-family: inherit;
+      white-space: inherit;
     }
 
     .schema-label {
@@ -272,46 +278,16 @@
       margin-bottom: 0.5rem;
     }
 
-    /* --- Tree-sitter based syntax highlighting, generated via
-       `trees-sitter highlight --html --css-classes` --- */
-    .line-number {
-      user-select: none;
-      text-align: right;
-      color: rgba(27,31,35,.3);
-      padding: 0 10px;
-      display: none;
-    }
-    .line {
-      white-space: pre;
-    }
-    .line .comment {
-      white-space: normal;
-    }
-    .attribute { font-style: italic; color: var(--terra); }
-    .comment { font-style: italic; color: var(--text-muted); }
-    .constant { color: var(--terra); }
-    .constant.builtin { font-weight: bold; color: var(--terra); }
-    .constructor { color: var(--violet); }
-    .function { color: var(--teal); }
-    .function.builtin { font-weight: bold; color: var(--teal); }
-    .keyword { color: var(--teal); }
-    .module { color: var(--violet); }
-    .number { font-weight: bold; color: var(--terra); }
-    .operator { font-weight: bold; color: var(--text-muted); }
-    .property { color: var(--terra); }
-    .property.builtin { font-weight: bold; color: var(--terra); }
-    .punctuation { color: var(--text-muted); }
-    .punctuation.bracket { color: var(--text-muted); }
-    .punctuation.delimiter { color: var(--text-muted); }
-    .punctuation.special { color: var(--text-muted); }
-    .string { color: var(--terra); }
-    .string.special { color: var(--violet); }
-    .tag { color: var(--teal); }
-    .type { color: var(--violet); }
-    .type.builtin { font-weight: bold; color: var(--violet); }
-    .variable { color: var(--text); }
-    .variable.builtin { font-weight: bold; color: var(--text); }
-    .variable.parameter { text-decoration: underline; color: var(--text); }
+    /* --- MLF syntax highlighting, classes are set by <mlf-code> --- */
+    mlf-code .comment { font-style: italic; color: var(--text-muted); }
+    mlf-code .keyword { color: var(--teal); }
+    mlf-code .type { color: var(--violet); }
+    mlf-code .builtin { font-weight: bold; color: var(--violet); }
+    mlf-code .attribute { font-style: italic; color: var(--terra); }
+    mlf-code .property { color: var(--terra); }
+    mlf-code .string { color: var(--terra); }
+    mlf-code .number { font-weight: bold; color: var(--terra); }
+    mlf-code .punctuation { color: var(--text-muted); }
 
     /* --- How it works — colored step indicators --- */
     .steps {
@@ -562,66 +538,37 @@
         </p>
         <div class="schema-block">
           <div class="schema-label">cx.vmx.matadisco</div>
-<table>
-<tr><td class=line-number>1</td><td class=line><span class='comment'>/// A Matadisco record</span>
-</td></tr>
-<tr><td class=line-number>2</td><td class=line><span class='punctuation special'>@</span><span class='attribute'>key</span><span class='punctuation bracket'>(</span><span class='string'>&quot;any&quot;</span><span class='punctuation bracket'>)</span>
-</td></tr>
-<tr><td class=line-number>3</td><td class=line><span class='keyword'>record</span> <span class='type'>matadisco</span> <span class='punctuation bracket'>{</span>
-</td></tr>
-<tr><td class=line-number>4</td><td class=line>    <span class='comment'>/// The time the original metadata/data was published</span>
-</td></tr>
-<tr><td class=line-number>5</td><td class=line>    <span class='property'>publishedAt</span><span class='keyword'>!</span><span class='operator'>:</span> <span class='type'>Datetime</span><span class='punctuation delimiter'>,</span>
-</td></tr>
-<tr><td class=line-number>6</td><td class=line>    <span class='comment'>/// A URI that links to resource containing the metadata</span>
-</td></tr>
-<tr><td class=line-number>7</td><td class=line>    <span class='property'>resource</span><span class='keyword'>!</span><span class='operator'>:</span> <span class='type'>Uri</span><span class='punctuation delimiter'>,</span>
-</td></tr>
-<tr><td class=line-number>8</td><td class=line>    <span class='property'>preview</span><span class='operator'>:</span> <span class='type'>preview</span><span class='punctuation delimiter'>,</span>
-</td></tr>
-<tr><td class=line-number>9</td><td class=line>    <span class='property'>tags</span><span class='operator'>:</span> <span class='type'>tags</span><span class='punctuation delimiter'>,</span>
-</td></tr>
-<tr><td class=line-number>10</td><td class=line><span class='punctuation bracket'>}</span>
-</td></tr>
-<tr><td class=line-number>11</td><td class=line>
-</td></tr>
-<tr><td class=line-number>12</td><td class=line><span class='comment'>/// Preview of the data</span>
-</td></tr>
-<tr><td class=line-number>13</td><td class=line><span class='keyword'>def</span> <span class='keyword'>type</span> <span class='type'>preview</span> <span class='operator'>=</span> <span class='punctuation bracket'>{</span>
-</td></tr>
-<tr><td class=line-number>14</td><td class=line>    <span class='comment'>/// The media type the preview has</span>
-</td></tr>
-<tr><td class=line-number>15</td><td class=line>    <span class='property'>mimeType</span><span class='keyword'>!</span><span class='operator'>:</span> <span class='type builtin'>string</span><span class='punctuation delimiter'>,</span>
-</td></tr>
-<tr><td class=line-number>16</td><td class=line>    <span class='comment'>/// The URL to the preview</span>
-</td></tr>
-<tr><td class=line-number>17</td><td class=line>    <span class='property'>url</span><span class='operator'>:</span> <span class='type'>Uri</span><span class='punctuation delimiter'>,</span>
-</td></tr>
-<tr><td class=line-number>18</td><td class=line><span class='punctuation bracket'>}</span><span class='punctuation delimiter'>;</span>
-</td></tr>
-<tr><td class=line-number>19</td><td class=line>
-</td></tr>
-<tr><td class=line-number>20</td><td class=line><span class='comment'>/// Tags that describe the metadata. A tag might have a corresponding top-level key with the same name.</span>
-</td></tr>
-<tr><td class=line-number>21</td><td class=line><span class='keyword'>def</span> <span class='keyword'>type</span> <span class='type'>tags</span> <span class='operator'>=</span> <span class='type'>tag</span><span class='punctuation bracket'>[</span><span class='punctuation bracket'>]</span> <span class='keyword'>constrained</span> <span class='punctuation bracket'>{</span>
-</td></tr>
-<tr><td class=line-number>22</td><td class=line>    maxLength<span class='operator'>:</span> <span class='number'>20</span><span class='punctuation delimiter'>,</span>
-</td></tr>
-<tr><td class=line-number>23</td><td class=line><span class='punctuation bracket'>}</span><span class='punctuation delimiter'>;</span>
-</td></tr>
-<tr><td class=line-number>24</td><td class=line>
-</td></tr>
-<tr><td class=line-number>25</td><td class=line><span class='comment'>/// A single tag</span>
-</td></tr>
-<tr><td class=line-number>26</td><td class=line><span class='keyword'>inline</span> <span class='keyword'>type</span> <span class='type'>tag</span> <span class='operator'>=</span> <span class='type builtin'>string</span> <span class='keyword'>constrained</span> <span class='punctuation bracket'>{</span>
-</td></tr>
-<tr><td class=line-number>27</td><td class=line>    minLength<span class='operator'>:</span> <span class='number'>1</span><span class='punctuation delimiter'>,</span>
-</td></tr>
-<tr><td class=line-number>28</td><td class=line>    maxLength<span class='operator'>:</span> <span class='number'>200</span><span class='punctuation delimiter'>,</span>
-</td></tr>
-<tr><td class=line-number>29</td><td class=line><span class='punctuation bracket'>}</span><span class='punctuation delimiter'>;</span>
-</td></tr>
-</table>
+          <mlf-code><pre>
+/// A Matadisco record
+@key("any")
+record matadisco {
+    /// The time the original metadata/data was published
+    publishedAt!: Datetime,
+    /// A URI that links to resource containing the metadata
+    resource!: Uri,
+    preview: preview,
+    tags: tags,
+}
+
+/// Preview of the data
+def type preview = {
+    /// The media type the preview has
+    mimeType!: string,
+    /// The URL to the preview
+    url: Uri,
+};
+
+/// Tags that describe the metadata. A tag might have a corresponding top-level key with the same name.
+def type tags = tag[] constrained {
+    maxLength: 20,
+};
+
+/// A single tag
+inline type tag = string constrained {
+    minLength: 1,
+    maxLength: 200,
+};
+</pre></mlf-code>
         </div>
         <p>
           Only <code>resource</code> and <code>publishdAt</code> are required. The preview is optional — for satellite imagery it's a thumbnail, for articles a summary, for podcasts an audio snippet.
@@ -754,5 +701,47 @@ See working implementations of producers, consumers, or both:
     <p>Matadisco &middot; Built at the <a href="https://ipfsfoundation.org/">IPFS Foundation</a> &middot; Open source</p>
   </footer>
 
+  <script type="module">
+    // Highlights MLF code by wrapping tokens in spans. Without JS the code is
+    // shown as plain text.
+    // Token rules follow the MLF tree-sitter grammar:
+    // https://tangled.org/@stavola.xyz/mlf/blob/main/tree-sitter-mlf/queries/highlights.scm
+    // The order matters, the first matching rule wins.
+    const MLF_RULES = {
+      comment: /\/\/.*/,
+      string: /"(?:[^"\\\n]|\\.)*"/,
+      attribute: /@[a-zA-Z_][\w-]*/,
+      property: /[a-zA-Z_][\w-]*(?=\s*!?\s*:)/,
+      keyword: /\b(?:use|as|main|record|def|inline|type|token|query|procedure|subscription|error|constrained|self|params)(?![\w-])|!/,
+      builtin: /\b(?:null|boolean|integer|string|bytes|cid-link|blob|unknown|unit)(?![\w-])/,
+      number: /-?\d+(?:\.\d+)?/,
+      // Also matches whole references like `com.example.foo#bar`.
+      type: /#?[a-zA-Z_][\w-]*(?:[.#][a-zA-Z_][\w-]*)*/,
+      punctuation: /[^\w\s]/,
+    };
+    const MLF_TOKENS = new RegExp(
+      Object.entries(MLF_RULES).map(([name, rule]) => `(?<${name}>${rule.source})`).join('|'),
+      'g',
+    );
+
+    customElements.define('mlf-code', class extends HTMLElement {
+      connectedCallback() {
+        const pre = this.querySelector('pre');
+        if (!pre) return;
+        const code = pre.textContent;
+        const nodes = [];
+        let last = 0;
+        for (const match of code.matchAll(MLF_TOKENS)) {
+          const span = document.createElement('span');
+          span.className = Object.keys(match.groups).find((name) => match.groups[name]);
+          span.textContent = match[0];
+          nodes.push(code.slice(last, match.index), span);
+          last = match.index + match[0].length;
+        }
+        nodes.push(code.slice(last));
+        pre.replaceChildren(...nodes);
+      }
+    });
+  </script>
 </body>
 </html>
