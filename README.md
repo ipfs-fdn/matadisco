@@ -65,16 +65,18 @@ If you want to start publishing Matadisco records for your metadata, here are so
 
 ### Top-level properties
 
-ATProto records are allowed to have arbitrary top-level properties outside of the defined Lexicon schema. You can (and should) make use of that. But be aware that any future version of this Lexicon could introduce a property with the same name, which would then render your record invalid during a schema validation step. So the recommendation is:
+ATProto lets records carry arbitrary top-level properties beyond the Lexicon schema, and you can (and should) use that to attach domain-specific data. However, we want to minimize the risk that a future version of this Lexicon could introduce a property with the same name, which make your record fail schema validation. Here are some recommendations:
 
- - Use top-level properties sparsely.
- - Don't use generic names, but rather specific ones for your record. Good: `iiif`, `csw`, `sentinel-2`. Bad: `metadata`, `information`, `record`, `extra`.
- - Always have a corresponding tag. This way a consumer can easily filter on tags first and decide whether a record is of interest. Such a consumer might then even offer special functionality for certain tags and check whether there's a top-level property with more information.
- - Use the [`$type`] property to identify your interpretation of the data. Different producers could unknowingly use a top-level property of the same name. Doing so ensures that the data stored there can be processed in the intended way. It's not required to have the Lexicon published properly, as the identifier alone is already useful for consumers.
- - A Matadisco record usually contains only a subset of the original metadata record. The idea is to include enough information to be useful for general consumers, e.g. for filtering. If all the details are needed, the original metadata record can be fetched.
+ - **Use top-level properties sparsely.**
+ - **Use specific names, not generic ones.** Good: `iiif`, `csw`, `sentinel-2`. Bad: `metadata`, `information`, `record`, `extra`. Specific names are far less likely to collide with a future Lexicon field.
+ - **Always have a corresponding tag.** This way a consumer can easily filter on tags first and decide whether a record is of interest. Such a consumer might then even offer special functionality for certain tags and check whether there's a top-level property with more information.
+ - **Use the [`$type`] property to identify your interpretation of the data.** Different producers could unknowingly use a top-level property of the same name. Doing so ensures that the data stored there can be processed in the intended way. The Lexicon doesn't need to be formally published for this to help, the identifier alone is useful to consumers.
+ - **Include only a useful subset of the original metadata.** The idea is to include enough information to be useful for general consumers, e.g. for filtering. Leave the full detail in the source record, which can be fetched when needed.
 
 
 ### Tags
+
+Tags are the primary filtering surface for records.
 
  - A tag might have a corresponding top-level property with additional data.
  - If your metadata already contains tags/keywords, promote them to the top-level tags.
