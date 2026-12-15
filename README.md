@@ -57,6 +57,46 @@ Generating the JSON format from MLF file (it's expected that Rust is setup prope
 ```
 
 
+Best practices using the schema
+-------------------------------
+
+If you want to start publishing Matadisco records for your metadata, here are some best practices. They will evolve over time, so if you have any to add, please open a PR.
+
+
+### Top-level properties
+
+ATProto lets records carry arbitrary top-level properties beyond the Lexicon schema, and you can (and should) use that to attach domain-specific data. However, we want to minimize the risk that a future version of this Lexicon could introduce a property with the same name, which make your record fail schema validation. Here are some recommendations:
+
+ - **Use top-level properties sparsely.**
+ - **Use specific names, not generic ones.** Good: `iiif`, `csw`, `sentinel-2`. Bad: `metadata`, `information`, `record`, `extra`. Specific names are far less likely to collide with a future Lexicon field.
+ - **Always have a corresponding tag.** This way a consumer can easily filter on tags first and decide whether a record is of interest. Such a consumer might then even offer special functionality for certain tags and check whether there's a top-level property with more information.
+ - **Use the [`$type`] property to identify your interpretation of the data.** Different producers could unknowingly use a top-level property of the same name. Doing so ensures that the data stored there can be processed in the intended way. The Lexicon doesn't need to be formally published for this to help, the identifier alone is useful to consumers.
+ - **Include only a useful subset of the original metadata.** The idea is to include enough information to be useful for general consumers, e.g. for filtering. Leave the full detail in the source record, which can be fetched when needed.
+
+
+### Tags
+
+Tags are the primary filtering surface for records.
+
+ - A tag might have a corresponding top-level property with additional data.
+ - If your metadata already contains tags/keywords, promote them to the top-level tags.
+ - Use at least one specific tag for your collection. It should match your data narrowly enough to enable easy filtering without looking into too much detail. For example, if you publish from a specific data portal, use its name. If you publish satellite imagery, use the mission's name.
+
+
+### Resource
+
+The resource is a single entry point to the original source document.
+
+ - Point it to the rawest/most original form. Metadata records often have different representations. Use the one that contains the most information and, ideally, is easily machine-readable.
+
+
+### Record key
+
+ATProto's default [record key] is timestamp-based, which is useful because the newest records sort first. Matadisco, however, also allows arbitrary keys.
+
+ - If your metadata record has a unique identifier, use it as the record key. That is useful for idempotent imports. It also lets you easily update the corresponding Matadisco record if the upstream metadata changes.
+
+
 Publishing data
 ---------------
 
@@ -87,3 +127,5 @@ Metadisco records can be used to build your own portals or workflows.
 [German geodata catalogue geodatenkatalog.de]: https://www.gdi-de.org/en/practice-projects/technical-components/spatial-data-catalogue
 [CSW]: https://en.wikipedia.org/wiki/Catalogue_Service_for_the_Web
 [matadisco-viewer]: https://github.com/vmx/matadisco-viewer/
+[record key]: https://atproto.com/specs/record-key
+[`$type`]: https://atproto.com/specs/lexicon#when-to-use-type
